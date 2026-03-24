@@ -712,7 +712,12 @@ const EVENTS={
     {icon:'👴',title:'Old Guy Remembers',
      desc:"A man in his 60s leans against a pillar watching you skate the back lot. Used to hang out here every day in '87. He pulls a $5 bill from his wallet. Keep it going, kid.",
      choices:[{l:'Take the $5',a:()=>{skater.cash+=5;log('crew','Old-timer gave you $5. Webster parking lot solidarity.');closeEvent();}}]},
-    {icon:'📦',title:'Loading Dock Fresh Pour',
+    {icon:'🌮',title:"Maria's — Back of the Mall",
+     desc:"Past the card shop, past the shoe place nobody ever goes into — there's a door you almost walked by. Maria's Mexican Restaurant. The smell hits first. Fresh chips, homemade salsa. Rosa is behind the counter and nods like she already knows you. Thirty chips, made this morning. Salsa from scratch. $1.50.",
+     choices:[
+       {l:'Order chips & salsa ($1.50, +30 STA)',a:()=>{if(skater.cash>=1.5){skater.cash-=1.5;skater.cash=Math.round(skater.cash*100)/100;skater.stamina=Math.min(skater.maxStamina,skater.stamina+30);log('crew',"Maria's. 30 fresh chips, homemade salsa. Rosa made it this morning. +30 STA.");showToast("30 fresh chips. Homemade salsa. 🌮");}else{log('warn','Not enough for chips. Rosa just nods.');}closeEvent();}},
+       {l:'Just sit for a minute (free, +10 STA)',a:()=>{skater.stamina=Math.min(skater.maxStamina,skater.stamina+10);advTime(10);log('story',"Sat at Maria's for a bit. Quiet. Good.");closeEvent();}},
+     ]},    {icon:'📦',title:'Loading Dock Fresh Pour',
      desc:"You peek around the east side of the mall. The loading dock lip is freshly poured concrete — whoever repaired it did it perfectly smooth.",
      choices:[{l:'First to skate it (+10 REP +15 HYPE)',a:()=>{skater.rep+=10;skater.hype+=15;log('win','First person to grind the new loading dock lip. +10 REP.');closeEvent();}}]},
   ],
